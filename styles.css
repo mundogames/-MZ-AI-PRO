@@ -139,3 +139,37 @@ body.api-unconfigured #accountState{color:var(--subtle)}
  .attach-btn,.mic-btn,.send-btn{width:39px;height:39px;min-width:39px;border-radius:10px}
  .attach-btn svg,.mic-btn svg,.send-btn svg{width:18px;height:18px}
 }
+
+
+/* MZ AI PRO — animated intelligence signature */
+.welcome-mark{
+  position:relative;isolation:isolate;overflow:visible;
+  border:1px solid #8e7548;
+  background:radial-gradient(circle at 50% 45%,#3a2d18 0%,#17140e 68%,#0a0b0c 100%);
+  box-shadow:0 0 0 1px #e8b75f18,0 0 22px #e8b75f22,0 0 58px #e8b75f12;
+  animation:ai-mark-float 5.5s ease-in-out infinite,ai-mark-glow 3.8s ease-in-out infinite;
+}
+.welcome-mark::before{
+  content:"";position:absolute;inset:-9px;border-radius:24px;padding:1.5px;
+  background:conic-gradient(from 0deg,transparent 0 22%,#e8b75f 32%,#fff0c2 38%,transparent 48% 72%,#b88b43 83%,transparent 94%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:ai-mark-orbit 8s linear infinite;opacity:.8;pointer-events:none;
+}
+.welcome-mark::after{
+  content:"";position:absolute;inset:-18px;border-radius:30px;
+  background:radial-gradient(ellipse at center,#e8b75f20 0%,#e8b75f09 38%,transparent 72%);
+  filter:blur(8px);z-index:-1;animation:ai-mark-aura 3.8s ease-in-out infinite;pointer-events:none;
+}
+.welcome-mark img{
+  position:relative;z-index:1;filter:drop-shadow(0 0 7px #f4c66b66);
+  animation:ai-mark-core 7s ease-in-out infinite;
+}
+@keyframes ai-mark-orbit{to{transform:rotate(360deg)}}
+@keyframes ai-mark-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ai-mark-glow{0%,100%{box-shadow:0 0 0 1px #e8b75f18,0 0 18px #e8b75f1c,0 0 42px #e8b75f0d}50%{box-shadow:0 0 0 1px #f5d58a55,0 0 28px #e8b75f55,0 0 68px #e8b75f24}}
+@keyframes ai-mark-aura{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes ai-mark-core{0%,100%{filter:drop-shadow(0 0 5px #f4c66b44)}50%{filter:drop-shadow(0 0 12px #ffe1a0bb)}}
+@media(prefers-reduced-motion:reduce){
+ .welcome-mark,.welcome-mark::before,.welcome-mark::after,.welcome-mark img{animation:none!important}
+}
