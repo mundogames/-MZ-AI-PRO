@@ -1,6 +1,6 @@
-import { APP, PLANS } from './config/app.js';
-import { services, apiConfigured } from './services/api.js';
-import { toast } from './components/toast.js';
+import { APP, PLANS } from './app.js';
+import { services, apiConfigured } from './api.js';
+import { toast } from './toast.js';
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const pageNames={chat:'Assistente IA',code:'Laboratório de código',projects:'Os meus projetos',files:'Biblioteca de ficheiros',plans:'Planos e pagamentos',settings:'Configurações',help:'Centro de ajuda'};
