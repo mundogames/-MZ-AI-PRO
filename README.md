@@ -17,27 +17,27 @@ A interface está organizada para integração com API: autenticação Google, c
 - Estados explícitos para autenticação, IA, pagamentos e armazenamento ainda não configurados.
 - Nenhuma credencial privada, saldo fictício, utilizador de demonstração ou pagamento simulado.
 
-## 3. Estrutura
+## 3. Estrutura atual do repositório
 
 ```text
-mz-ai-pro-frontend/
-├── assets/
-│   ├── brand-mark.svg
-│   └── mpesa-mark.svg
-├── docs/
-│   └── API-CONTRACT.md
-├── src/
-│   ├── components/toast.js
-│   ├── config/app.js
-│   ├── services/api.js
-│   └── main.js
-├── .env.example
-├── config.example.js
-├── config.js
-├── index.html
-├── styles.css
-└── README.md
+.github/workflows/build-apk.yml
+API-CONTRACT.md
+README.md
+api.js
+app.js
+brand-mark.svg
+capacitor.config.json
+config.example.js
+config.js
+index.html
+main.js
+mpesa-mark.svg
+package.json
+styles.css
+toast.js
 ```
+
+O frontend está organizado na raiz do repositório. Os caminhos dos módulos e das imagens foram ajustados para esta estrutura.
 
 ## 4. Executar localmente
 
