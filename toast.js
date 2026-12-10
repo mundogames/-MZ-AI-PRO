@@ -1,0 +1,1 @@
+let timer; export function toast(message){const node=document.querySelector('#toast');node.textContent=message;node.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>node.classList.remove('show'),3600);}
