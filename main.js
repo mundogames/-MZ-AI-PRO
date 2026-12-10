@@ -68,7 +68,12 @@ $('#fileInput').addEventListener('change',e=>{
   }
   renderAttachments();e.target.value='';
 });
-$$('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{$('#prompt').value=b.dataset.prompt;$('#prompt').focus()}));
+$('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{
+  $('#prompt').value=b.dataset.prompt;
+  $('#prompt').focus();
+  if(apiConfigured())$('#chatForm').requestSubmit();
+  else toast('Tarefa selecionada. A ligação ao servidor é necessária para iniciar a execução.');
+}));
 
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderMarkdown(value){
