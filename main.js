@@ -4,7 +4,7 @@ import { toast } from './toast.js';
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const pageNames={chat:'Assistente IA',code:'Laboratório de código',projects:'Os meus projetos',files:'Biblioteca de ficheiros',plans:'Planos e pagamentos',settings:'Configurações',help:'Centro de ajuda'};
-let attachments=[],busy=false,selectedPlan=null,currentConversationId=null,googleScriptPromise=null;
+let attachments=[],busy=false,selectedPlan=null,currentConversationId=null,googleScriptPromise=null;\nif(!apiConfigured())document.body.classList.add('api-unconfigured');
 
 function navigate(page){
   if(!pageNames[page])return;
@@ -96,7 +96,7 @@ function showChatError(message){addMessage('assistant',message);}
 $('#chatForm').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
   const prompt=$('#prompt').value.trim();if(!prompt&&!attachments.length)return;
-  if(!apiConfigured()){toast('Não foi possível enviar a mensagem neste momento.');return;}
+  if(!apiConfigured()){toast('O assistente será ativado quando a ligação ao servidor estiver configurada.');return;}
   busy=true;const send=$('.send-btn');send.disabled=true;
   addMessage('user',prompt||`Ficheiros: ${attachments.map(f=>f.name).join(', ')}`);
   $('#welcomeBlock').hidden=true;$('#prompt').value='';
@@ -107,15 +107,15 @@ $('#chatForm').addEventListener('submit',async e=>{
   try{
     const data=await services.chat(form);pending.remove();
     currentConversationId=data.conversationId||currentConversationId;
-    const answer=data.message?.content||data.reply;
-    if(typeof answer!=='string')throw new Error('Resposta inválida recebida do serviço.');
+    const answer=data.message?.content||data.reply||data.content;
+    if(typeof answer!=='string'||!answer.trim())throw new Error('O serviço respondeu sem conteúdo. Tenta novamente.');
     addMessage('assistant',answer);
     if(data.tokenBalance!==undefined)setBalance(data.tokenBalance);
   }catch(err){pending.remove();showChatError(err.message||'Não foi possível concluir o pedido. Tenta novamente.');}
   finally{busy=false;send.disabled=false;}
 });
 $('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#chatForm').requestSubmit();}});
-$('#prompt').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=`${Math.min(e.target.scrollHeight,190)}px`;});
+$('#prompt').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=`${Math.min(e.target.scrollHeight,140)}px`;});
 
 $('#micButton').addEventListener('click',()=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
