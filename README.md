@@ -13,7 +13,7 @@ A interface está organizada para integração com API: autenticação Google, c
 - Planos oficiais: Diário — **27 MT / 24 horas**; Semanal — **72 MT / 7 dias**; Mensal — **219 MT / 30 dias**.
 - Regra de produto apresentada com transparência: **5 tokens gratuitos no primeiro acesso**. O frontend não afirma que um saldo real foi atribuído.
 - Pré-visualização HTML num `iframe sandbox="allow-scripts"`, sem execução de código no servidor.
-- Serviços de API centralizados em `src/services/api.js`.
+- Serviços de API centralizados em `api.js`.
 - Estados explícitos para autenticação, IA, pagamentos e armazenamento ainda não configurados.
 - Nenhuma credencial privada, saldo fictício, utilizador de demonstração ou pagamento simulado.
 
@@ -54,7 +54,7 @@ Abre `http://localhost:8080` no navegador. O servidor local acima serve apenas p
 1. Copia `config.example.js` para `config.js` (ou edita o `config.js` existente).
 2. Define `apiBaseUrl` para a URL HTTPS do backend, por exemplo `https://api.exemplo.co.mz`.
 3. Se usares Google Identity Services, define apenas o **OAuth Client ID público** em `googleClientId` e configura origens/domínios autorizados no Google Cloud.
-4. O backend deve disponibilizar os contratos descritos em `docs/API-CONTRACT.md`.
+4. O backend deve disponibilizar os contratos descritos em `API-CONTRACT.md`.
 
 `config.js` é entregue com valores vazios. `.env.example` é documentação para o pipeline de deploy; variáveis de ambiente de build não são lidas diretamente por um browser estático.
 
