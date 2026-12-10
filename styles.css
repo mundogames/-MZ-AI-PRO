@@ -205,3 +205,40 @@ body.api-unconfigured #accountState{color:var(--subtle)}
  .capability-copy small{font-size:11px;line-height:1.45}
 }
 @media(prefers-reduced-motion:reduce){.capability,.capability-arrow{transition:none}}
+
+
+/* Executive topbar alignment and GUNNER identity */
+.topbar{gap:22px}
+.breadcrumb{min-width:0;flex:1}
+.breadcrumb b{font-size:13px;letter-spacing:.035em}
+.topbar-right{flex:none;gap:12px}
+.top-token,.btn-pro{height:46px;min-height:46px;box-sizing:border-box}
+.top-token{min-width:124px;justify-content:center}
+.btn-pro{min-width:166px;justify-content:center}
+.service-status{white-space:nowrap}
+@media(max-width:850px){
+ .topbar{gap:12px}
+ .breadcrumb{flex:1}
+ .topbar-right{gap:8px}
+ .top-token{min-width:104px}
+ .btn-pro{min-width:136px}
+}
+@media(max-width:560px){
+ .topbar{height:70px;padding:0 12px;gap:9px}
+ .breadcrumb{flex:1;min-width:0}
+ .breadcrumb b{font-size:13px;letter-spacing:.045em;white-space:nowrap}
+ .topbar-right{gap:7px;flex:none}
+ .top-token{min-width:88px;width:auto;height:42px;min-height:42px;padding:5px 8px;gap:6px}
+ .token-value{gap:4px}
+ .token-value b{font-size:16px}
+ .token-value small{font-size:9px}
+ .btn-pro{min-width:112px;max-width:118px;height:42px;min-height:42px;padding:0 8px;gap:5px;font-size:10px;line-height:1.15}
+ .pro-spark{font-size:11px}
+}
+@media(max-width:380px){
+ .topbar{padding:0 8px;gap:6px}
+ .topbar-right{gap:5px}
+ .top-token{min-width:78px;padding:4px 6px}
+ .btn-pro{min-width:100px;max-width:104px;font-size:9px}
+ .breadcrumb b{font-size:12px}
+}
