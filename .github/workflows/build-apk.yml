@@ -4,18 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "index.html"
-      - "styles.css"
-      - "config.js"
-      - "main.js"
-      - "api.js"
-      - "app.js"
-      - "toast.js"
-      - "*.svg"
-      - "package.json"
-      - "capacitor.config.json"
-      - ".github/workflows/build-apk.yml"
 
 permissions:
   contents: read
@@ -31,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Setup Java
         uses: actions/setup-java@v4
