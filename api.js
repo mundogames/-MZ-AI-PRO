@@ -1,4 +1,4 @@
-import { APP } from '../config/app.js';
+import { APP } from './app.js';
 
 export class ApiError extends Error {
   constructor(message, status=0, code='NETWORK_ERROR', details=null) {
