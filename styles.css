@@ -44,3 +44,51 @@ button,a,label.btn{ -webkit-tap-highlight-color:transparent }
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #e8b75f;outline-offset:3px}
 @media(max-width:850px){.settings-grid{grid-template-columns:1fr}.help-layout{grid-template-columns:1fr}.settings-card{grid-template-columns:34px minmax(0,1fr)}.settings-card>.btn{grid-column:2;justify-self:start}.legal-footer{flex-direction:column}}
 @media(max-width:480px){.settings-card{padding:17px}.settings-card h3{font-size:14px}.settings-card p{font-size:12px}.help-main,.help-aside{padding:18px}.help-main summary{font-size:13px}.legal-footer{font-size:10px}}
+
+
+/* Mobile layout correction and clean disconnected state */
+[hidden]{display:none!important}
+.page-chat{padding-top:0}
+#page-chat{padding-top:0}
+.chat-shell{min-height:0}
+.chat-scroll{justify-content:flex-start;min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable}
+.welcome-block{padding:clamp(22px,5vh,54px) 0 30px}
+.composer-area{flex:none;background:linear-gradient(180deg,transparent 0%,#000 18%);padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.composer textarea{min-width:0;overflow-y:auto;overflow-wrap:anywhere}
+.message{min-width:0}
+.message-body{flex:1}
+.message-content{max-width:100%;word-break:break-word}
+.message-content pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+body.api-unconfigured .top-token,
+body.api-unconfigured .token-card,
+body.api-unconfigured #serviceStatus{display:none!important}
+body.api-unconfigured #accountState{color:var(--subtle)}
+@media(max-width:850px){
+  #page-chat{padding-top:0}
+  .chat-shell{height:calc(100dvh - 66px);min-height:0}
+  .chat-scroll{padding:0 0 12px;justify-content:flex-start}
+  .welcome-block{margin:auto auto 0;padding:28px 0 22px}
+  .composer-area{padding:10px 0 max(14px,env(safe-area-inset-bottom))}
+}
+@media(max-width:560px){
+  .content{padding-bottom:0}
+  #page-chat{padding-top:0}
+  .chat-shell{height:calc(100dvh - 66px);min-height:0}
+  .chat-scroll{padding:0 0 8px}
+  .welcome-block{padding:24px 0 18px}
+  .welcome-mark{margin:12px auto}
+  .welcome-block>p{max-width:34rem;margin:13px auto 18px}
+  .capability-grid{gap:8px}
+  .capability{min-height:68px;padding:12px 14px}
+  .composer-area{padding:8px 0 max(12px,env(safe-area-inset-bottom))}
+  .composer{align-items:center;gap:7px;padding:7px}
+  .composer textarea{min-height:42px;max-height:120px;line-height:1.45;padding:10px 3px}
+  .composer-meta{padding-top:7px}
+  .composer-meta span:last-child{display:none}
+  .composer-meta span:first-child{max-width:none}
+  .disclaimer{line-height:1.4;margin-top:7px}
+  .message{gap:9px;margin:16px 0}
+  .message-avatar{width:30px;height:30px;border-radius:9px}
+  .message-body{max-width:calc(100% - 39px)}
+  .message-content{font-size:14px;line-height:1.7}
+}
