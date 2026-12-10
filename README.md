@@ -106,3 +106,10 @@ Ver `docs/API-CONTRACT.md` para os contratos e estados de erro esperados. Antes 
 - O diálogo de criação de projeto está incluído e ligado ao formulário do controlador.
 - Esta entrega é uma base frontend preparada para integração; não é uma aplicação operacional sem API, autenticação, base de dados, armazenamento e credenciais de pagamento.
 - Antes de produção, executar testes de navegador em desktop e telemóvel, testes de acessibilidade, testes de integração com a API e revisão de segurança.
+
+
+## 11. Gerar APK Android
+
+O repositório inclui um workflow GitHub Actions que prepara o projeto Android com Capacitor e compila um APK de depuração. Cada envio para `main` inicia a compilação; também é possível iniciar manualmente em **Actions → Build MZ AI PRO APK → Run workflow**. Quando o processo terminar com sucesso, abre a execução e descarrega o artefacto `mz-ai-pro-debug-apk`.
+
+O APK é uma versão de teste/instalação direta, não uma publicação assinada para Google Play. A aplicação continua a precisar de uma API HTTPS real para autenticação, chat IA, saldo, pagamentos e armazenamento. A URL da API e o OAuth Client ID público devem ser configurados em `config.js`; nunca inserir segredos no frontend.
