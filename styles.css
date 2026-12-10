@@ -270,3 +270,29 @@ body.api-unconfigured #accountState{color:var(--subtle)}
  .gunner-brand-copy b{font-size:14px}
  .gunner-brand-copy small{font-size:6px;letter-spacing:.07em}
 }
+
+
+/* Timeless GUNNER brand signature */
+.gunner-heading{gap:14px}
+.gunner-monogram{width:46px;height:46px;border:0;border-radius:13px;background:transparent;box-shadow:none;overflow:hidden}
+.gunner-monogram img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 9px #0008)}
+.gunner-brand-copy{gap:5px}
+.gunner-brand-copy b{font-size:23px;font-weight:850;letter-spacing:.14em;line-height:1;color:#fff}
+.gunner-brand-copy small{font-size:8px;font-weight:650;letter-spacing:.19em;color:#b49a6b}
+@media(max-width:850px){
+ .gunner-heading{gap:11px}
+ .gunner-monogram{width:40px;height:40px}
+ .gunner-brand-copy b{font-size:19px}
+ .gunner-brand-copy small{font-size:7px;letter-spacing:.14em}
+}
+@media(max-width:560px){
+ .gunner-heading{gap:9px}
+ .gunner-monogram{width:37px;height:37px}
+ .gunner-brand-copy b{font-size:17px;letter-spacing:.12em}
+ .gunner-brand-copy small{font-size:6.5px;letter-spacing:.1em}
+}
+@media(max-width:380px){
+ .gunner-monogram{width:33px;height:33px}
+ .gunner-brand-copy b{font-size:15px}
+ .gunner-brand-copy small{font-size:6px;letter-spacing:.07em}
+}
