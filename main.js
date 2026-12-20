@@ -239,12 +239,33 @@ async function loadPlans(){
     });
   }catch{}
 }
-$$('.plan-select').forEach(button=>button.addEventListener('click',()=>{
-  selectedPlan=PLANS.find(p=>p.id===button.dataset.plan);if(!selectedPlan)return;
-  $('#paymentSummary').innerHTML=`<div><span>Plano selecionado</span><b>${selectedPlan.name}</b></div><div><span>Valor</span><b>${selectedPlan.price} MT</b></div><div><span>Validade</span><b>${selectedPlan.validity}</b></div>`;
-  $('#paymentResult').textContent='';$('#paymentPanel').hidden=false;
+function selectPlan(planId){
+  selectedPlan=PLANS.find(p=>p.id===planId);if(!selectedPlan)return;
+  $('.plan-card').forEach(card=>{
+    const active=card.querySelector('.plan-select')?.dataset.plan===planId;
+    card.classList.toggle('selected-plan',active);
+    card.setAttribute('aria-pressed',String(active));
+  });
+  $('#paymentSummary').innerHTML=`<div><span>Plano selecionado</span><b>${selectedPlan.name}</b></div><div><span>Valor total</span><b>${selectedPlan.price} MT</b></div><div><span>Duração</span><b>${selectedPlan.validity}</b></div>`;
+  $('#paymentResult').textContent='';
+  $('#paymentPanel').hidden=false;
   $('#paymentPanel').scrollIntoView({behavior:'smooth',block:'center'});
-}));
+  $('#paymentPhone').focus({preventScroll:true});
+}
+$('.plan-card').forEach(card=>{
+  const button=card.querySelector('.plan-select');
+  if(!button)return;
+  card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`Selecionar plano ${button.dataset.plan}`);
+  card.addEventListener('click',event=>{
+    if(event.target.closest('button,a,input'))return;
+    selectPlan(button.dataset.plan);
+  });
+  card.addEventListener('keydown',event=>{
+    if(event.target!==card)return;
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan(button.dataset.plan);}
+  });
+  button.addEventListener('click',()=>selectPlan(button.dataset.plan));
+});
 $('#closePayment').addEventListener('click',()=>$('#paymentPanel').hidden=true);
 $('#createPayment').addEventListener('click',async()=>{
   const phone=$('#paymentPhone').value.trim();
