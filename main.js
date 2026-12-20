@@ -17,7 +17,14 @@ function navigate(page){
   if(page==='files')loadFiles();
   if(page==='plans')loadPlans();
 }
-$$('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+$('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+const moreToggle=$('#profileMoreToggle'),moreMenu=$('#profileMoreMenu');
+function closeProfileMenu(){moreMenu.hidden=true;moreToggle.setAttribute('aria-expanded','false');}
+moreToggle.addEventListener('click',e=>{e.stopPropagation();const opening=moreMenu.hidden;moreMenu.hidden=!opening;moreToggle.setAttribute('aria-expanded',String(opening));});
+moreMenu.addEventListener('click',e=>{const item=e.target.closest('button');if(!item)return;closeProfileMenu();if(item.dataset.page)navigate(item.dataset.page);else if(item.dataset.action==='account')accountModal();});
+document.addEventListener('click',e=>{if(!e.target.closest('.profile-actions'))closeProfileMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfileMenu();});
+
 $('#menuToggle').addEventListener('click',()=>{$('#sidebar').classList.toggle('open');$('#scrim').classList.toggle('visible')});
 $('#scrim').addEventListener('click',()=>{$('#sidebar').classList.remove('open');$('#scrim').classList.remove('visible')});
 
