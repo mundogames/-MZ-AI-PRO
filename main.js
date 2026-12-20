@@ -18,7 +18,7 @@ function navigate(page){
   if(page==='files')loadFiles();
   if(page==='plans')loadPlans();
 }
-$('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 const moreToggle=$('#profileMoreToggle'),moreMenu=$('#profileMoreMenu');
 function closeProfileMenu(){moreMenu.hidden=true;moreToggle.setAttribute('aria-expanded','false');}
 moreToggle.addEventListener('click',e=>{e.stopPropagation();const opening=moreMenu.hidden;moreMenu.hidden=!opening;moreToggle.setAttribute('aria-expanded',String(opening));});
