@@ -45,12 +45,41 @@ async function refreshAccount(){
     const [me,balance]=await Promise.all([services.me(),services.tokenBalance()]);
     const user=me.user||me;
     $('#accountState').textContent=user.name||user.email||'Conta ativa';
+    $('#settingsAccountStatus').textContent=user.email||'Sessão ativa';
     $('.avatar').textContent=(user.name||user.email||'U').slice(0,1).toUpperCase();
     $('#accountSessionText').textContent=user.email||'Sessão iniciada.';
     setBalance(balance.balance);
   }catch{}
 }
 function accountModal(open=true){$('#accountModal').hidden=!open;}
+const preferenceKey='mz-ai-pro-preferences';
+function readPreferences(){try{return JSON.parse(localStorage.getItem(preferenceKey)||'{}')}catch{return {}}}
+function applyPreferences(prefs=readPreferences()){
+  const theme=prefs.theme||'dark';
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.style.colorScheme=theme==='system'?'dark':theme;
+  document.documentElement.dataset.fontSize=prefs.fontSize||'normal';
+  document.documentElement.dataset.reduceMotion=prefs.reduceMotion?'true':'false';
+  const themeSelect=$('#themePreference'),fontSelect=$('#fontPreference'),motion=$('#motionPreference');
+  if(themeSelect)themeSelect.value=theme;
+  if(fontSelect)fontSelect.value=prefs.fontSize||'normal';
+  if(motion)motion.checked=Boolean(prefs.reduceMotion);
+}
+function savePreference(key,value){
+  const prefs=readPreferences();prefs[key]=value;
+  try{localStorage.setItem(preferenceKey,JSON.stringify(prefs));applyPreferences(prefs);toast('Preferência guardada neste dispositivo.');}
+  catch{toast('Não foi possível guardar a preferência neste dispositivo.');}
+}
+$('#themePreference').addEventListener('change',e=>savePreference('theme',e.target.value));
+$('#fontPreference').addEventListener('change',e=>savePreference('fontSize',e.target.value));
+$('#motionPreference').addEventListener('change',e=>savePreference('reduceMotion',e.target.checked));
+$('#resetPreferences').addEventListener('click',()=>{
+  if(!window.confirm('Repor as preferências visuais e de acessibilidade deste dispositivo?'))return;
+  try{localStorage.removeItem(preferenceKey);applyPreferences({});toast('Preferências repostas.');}
+  catch{toast('Não foi possível repor as preferências.');}
+});
+applyPreferences();
+
 $$('[data-action="account"]').forEach(b=>b.addEventListener('click',()=>accountModal()));
 $$('[data-action="close-account"]').forEach(b=>b.addEventListener('click',()=>accountModal(false)));
 $('#accountModal').addEventListener('click',e=>{if(e.target.id==='accountModal')accountModal(false)});
