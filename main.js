@@ -4,7 +4,8 @@ import { toast } from './toast.js';
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const pageNames={chat:'GUNNER',code:'Laboratório de código',projects:'Os meus projetos',files:'Biblioteca de ficheiros',plans:'Planos e pagamentos',settings:'Configurações',help:'Centro de ajuda'};
-let attachments=[],busy=false,selectedPlan=null,currentConversationId=null,googleScriptPromise=null;\nif(!apiConfigured())document.body.classList.add('api-unconfigured');
+let attachments=[],busy=false,selectedPlan=null,currentConversationId=null,googleScriptPromise=null;
+if(!apiConfigured())document.body.classList.add('api-unconfigured');
 
 function navigate(page){
   if(!pageNames[page])return;
