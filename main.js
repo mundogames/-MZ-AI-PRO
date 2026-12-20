@@ -55,13 +55,15 @@ function accountModal(open=true){$('#accountModal').hidden=!open;}
 const preferenceKey='mz-ai-pro-preferences';
 function readPreferences(){try{return JSON.parse(localStorage.getItem(preferenceKey)||'{}')}catch{return {}}}
 function applyPreferences(prefs=readPreferences()){
-  const theme=prefs.theme||'dark';
+  const selectedTheme=prefs.theme||'dark';
+  const theme=selectedTheme==='system'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):selectedTheme;
   document.documentElement.dataset.theme=theme;
-  document.documentElement.style.colorScheme=theme==='system'?'dark':theme;
+  document.documentElement.style.colorScheme=theme;
+
   document.documentElement.dataset.fontSize=prefs.fontSize||'normal';
   document.documentElement.dataset.reduceMotion=prefs.reduceMotion?'true':'false';
   const themeSelect=$('#themePreference'),fontSelect=$('#fontPreference'),motion=$('#motionPreference');
-  if(themeSelect)themeSelect.value=theme;
+  if(themeSelect)themeSelect.value=selectedTheme;
   if(fontSelect)fontSelect.value=prefs.fontSize||'normal';
   if(motion)motion.checked=Boolean(prefs.reduceMotion);
 }
@@ -79,6 +81,7 @@ $('#resetPreferences').addEventListener('click',()=>{
   catch{toast('Não foi possível repor as preferências.');}
 });
 applyPreferences();
+if(window.matchMedia){const systemTheme=window.matchMedia('(prefers-color-scheme: light)');systemTheme.addEventListener?.('change',()=>{if(readPreferences().theme==='system')applyPreferences();});}
 
 $$('[data-action="account"]').forEach(b=>b.addEventListener('click',()=>accountModal()));
 $$('[data-action="close-account"]').forEach(b=>b.addEventListener('click',()=>accountModal(false)));
